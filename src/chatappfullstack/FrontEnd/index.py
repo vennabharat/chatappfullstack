@@ -1,4 +1,5 @@
 import json
+import os
 from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -6,7 +7,8 @@ from urllib.request import urlopen
 import streamlit as st
 
 
-CHAT_API_URL = "http://localhost:8000/chat"
+BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000").rstrip("/")
+CHAT_API_URL = f"{BACKEND_URL}/chat"
 
 
 def get_ai_response(user_query: str) -> str:
