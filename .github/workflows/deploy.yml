@@ -56,7 +56,13 @@ jobs:
           EC2_APP_DIR: ${{ secrets.EC2_APP_DIR }}
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
+          if [[ -z "$OPENAI_API_KEY" ]]; then
+            echo "::error::OPENAI_API_KEY is missing. Add it as a GitHub Actions secret."
+            exit 1
+          fi
+
           if [[ -z "$EC2_HOST" ]] || ! getent ahosts "$EC2_HOST" >/dev/null; then
             echo "::error::EC2_HOST is missing or does not resolve. Set it to the EC2 instance's public IPv4 address or DNS hostname only (no scheme, port, or path)."
             exit 1
@@ -74,6 +80,9 @@ jobs:
           printf '%s' "$DOCKERHUB_TOKEN" | ssh -i "$RUNNER_TEMP/ec2_deploy_key" \
             "$EC2_USER@$EC2_HOST" \
             "docker login --username $escaped_username --password-stdin"
+          printf 'OPENAI_API_KEY=%s\n' "$OPENAI_API_KEY" | ssh -i "$RUNNER_TEMP/ec2_deploy_key" \
+            "$EC2_USER@$EC2_HOST" \
+            "cd $escaped_app_dir && umask 077 && cat > .env && chmod 600 .env"
           ssh -i "$RUNNER_TEMP/ec2_deploy_key" "$EC2_USER@$EC2_HOST" \
             "cd $escaped_app_dir && DOCKERHUB_USERNAME=$escaped_username docker compose pull && DOCKERHUB_USERNAME=$escaped_username docker compose up -d --remove-orphans"
 
