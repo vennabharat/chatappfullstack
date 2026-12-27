@@ -2,12 +2,13 @@ import json
 import os
 
 import httpx
-from chatapp.BackEnd.MCPServer.main import mcp
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from langchain_core.messages import HumanMessage, ToolMessage
 from langchain_openai import ChatOpenAI
 from openai import APIConnectionError
+
+from chatapp.BackEnd.MCPServer.main import mcp
 
 load_dotenv()
 

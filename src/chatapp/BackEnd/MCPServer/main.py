@@ -1,6 +1,7 @@
+from mcp.server import MCPServer
+
 from chatapp.BackEnd.Tools.crypto import crypto as get_crypto_price
 from chatapp.BackEnd.Tools.weather import weather
-from mcp.server import MCPServer
 
 mcp = MCPServer("MyChatApplication")
 
