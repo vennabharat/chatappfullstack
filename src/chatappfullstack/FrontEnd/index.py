@@ -21,7 +21,7 @@ def get_ai_response(user_query: str) -> str:
     return result
 
 
-st.title("Chat")
+st.title("Chat-automated")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
