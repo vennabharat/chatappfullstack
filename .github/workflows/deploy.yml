@@ -43,6 +43,11 @@ jobs:
           IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/chatappfullstack
         run: docker build --tag "$IMAGE_NAME:latest" .
 
+      - name: Push Docker image
+        env:
+          IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/chatappfullstack
+        run: docker push "$IMAGE_NAME:latest"
+
       - name: Docker logout
         if: always()
         run: docker logout
